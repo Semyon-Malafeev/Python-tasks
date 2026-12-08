@@ -68,23 +68,25 @@ def main_crypto(st, way_crypto, language, step_shift):
         if way_crypto == 'п':
             if language == 'р' and i.islower() and i in ru_low:
                 crpt_st += ru_low[(ru_low.find(i) + step_shift) % 32]
-            if language == 'р' and i.isupper() and i in ru_up:
+            elif language == 'р' and i.isupper() and i in ru_up:
                 crpt_st += ru_up[(ru_up.find(i) + step_shift) % 32]
-            if language == 'а' and i.islower() and i in en_low:
+            elif language == 'а' and i.islower() and i in en_low:
                 crpt_st += en_low[(en_low.find(i) + step_shift) % 26]
-            if language == 'а' and i.isupper() and i in en_up:
+            elif language == 'а' and i.isupper() and i in en_up:
                 crpt_st += en_up[(en_up.find(i) + step_shift) % 26]
-        elif way_crypto == 'л':
+            else:
+                crpt_st += i
+        if way_crypto == 'л':
             if language == 'р' and i.islower() and i in ru_low:
                 crpt_st += ru_low[(ru_low.find(i) - step_shift) % 32]
-            if language == 'р' and i.isupper() and i in ru_up:
+            elif language == 'р' and i.isupper() and i in ru_up:
                 crpt_st += ru_up[(ru_up.find(i) - step_shift) % 32]
-            if language == 'а' and i.islower() and i in en_low:
+            elif language == 'а' and i.islower() and i in en_low:
                 crpt_st += en_low[(en_low.find(i) - step_shift) % 26]
-            if language == 'а' and i.isupper() and i in en_up:
+            elif language == 'а' and i.isupper() and i in en_up:
                 crpt_st += en_up[(en_up.find(i) - step_shift) % 26]
-        else:
-            crpt_st += i
+            else:
+                crpt_st += i
 
     return crpt_st
 
